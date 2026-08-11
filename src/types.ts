@@ -4,6 +4,7 @@ export interface Pattern {
   subtitle: string;
   description: string;
   reflection: string;
+  essaySlug?: string;
 }
 
 export interface Reflection {
@@ -13,6 +14,7 @@ export interface Reflection {
   excerpt: string;
   content: string;
   date: string;
+  slug?: string;
 }
 
 export interface SocialLink {

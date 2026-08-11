@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Bookmark, Trash2, ArrowRight, BookOpen } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { REFLECTIONS_DATA } from '../data';
+import { navigateTo } from '../navigation';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -47,17 +48,38 @@ export default function Header() {
   ];
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
+    setIsMobileMenuOpen(false);
+    if (window.location.pathname !== '/') {
+      navigateTo('/');
+      setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
   const handleOpenBookmarkedEssay = (essayId: string) => {
     setIsBookmarksOpen(false);
-    // Dispatch custom event to trigger the reader modal in Reflections.tsx
-    window.dispatchEvent(new CustomEvent('open-essay', { detail: essayId }));
+    const essay = REFLECTIONS_DATA.find((r) => r.id === essayId);
+    if (essay?.slug) {
+      navigateTo(`/ensaios/${essay.slug}`);
+    } else {
+      if (window.location.pathname !== '/') {
+        navigateTo('/');
+        setTimeout(() => {
+          window.dispatchEvent(new CustomEvent('open-essay', { detail: essayId }));
+        }, 100);
+      } else {
+        window.dispatchEvent(new CustomEvent('open-essay', { detail: essayId }));
+      }
+    }
   };
 
   const handleRemoveBookmark = (essayId: string, e: React.MouseEvent) => {

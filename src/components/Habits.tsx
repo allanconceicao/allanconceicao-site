@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PATTERNS_DATA } from '../data';
 import { Pattern } from '../types';
-import { Compass, Sparkles, HelpCircle, ChevronRight } from 'lucide-react';
+import { Compass, Sparkles, HelpCircle, ChevronRight, BookOpen } from 'lucide-react';
+import { navigateTo } from '../navigation';
 
 export default function Habits() {
   const [selectedPattern, setSelectedPattern] = useState<Pattern>(PATTERNS_DATA[0]);
@@ -123,6 +124,19 @@ export default function Habits() {
                     <p className="font-serif text-base sm:text-lg text-charcoal-900 leading-relaxed font-light">
                       {selectedPattern.reflection}
                     </p>
+
+                    {selectedPattern.essaySlug && (
+                      <div className="pt-2">
+                        <button
+                          id={`read-full-essay-${selectedPattern.id}`}
+                          onClick={() => navigateTo(`/ensaios/${selectedPattern.essaySlug}`)}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2C2A29] text-[#FAF9F6] hover:bg-[#423E3C] transition-colors text-xs font-medium cursor-pointer"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>Ler ensaio completo</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 

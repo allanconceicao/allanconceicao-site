@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { REFLECTIONS_DATA } from '../data';
 import { Reflection } from '../types';
 import { Clock, BookOpen, X, Sparkles, Bookmark, BookmarkCheck, Maximize2, Minimize2, Type, Eye, EyeOff } from 'lucide-react';
+import { navigateTo } from '../navigation';
 
 export default function Reflections() {
   const [activeReflection, setActiveReflection] = useState<Reflection | null>(null);
@@ -44,17 +45,21 @@ export default function Reflections() {
     return () => window.removeEventListener('bookmarks-updated', syncBookmarks);
   }, []);
 
-  // Listen to open essay custom events (to trigger modal from Bookmarks drawer)
+  // Listen to open essay custom events (to trigger modal or navigation from Bookmarks drawer)
   useEffect(() => {
     const handleOpenEssay = (e: Event) => {
       const customEvent = e as CustomEvent;
       const essayId = customEvent.detail;
       const essay = REFLECTIONS_DATA.find(r => r.id === essayId);
       if (essay) {
-        setActiveReflection(essay);
-        const element = document.getElementById('ensaios');
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+        if (essay.slug) {
+          navigateTo(`/ensaios/${essay.slug}`);
+        } else {
+          setActiveReflection(essay);
+          const element = document.getElementById('ensaios');
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
         }
       }
     };
@@ -174,11 +179,21 @@ export default function Reflections() {
                   <div className="space-y-2">
                     <h3
                       className="font-serif text-xl sm:text-2xl text-charcoal-900 leading-tight hover:text-bronze-500 transition-colors cursor-pointer focus:outline-none focus:text-bronze-500 rounded-sm"
-                      onClick={() => setActiveReflection(essay)}
+                      onClick={() => {
+                        if (essay.slug) {
+                          navigateTo(`/ensaios/${essay.slug}`);
+                        } else {
+                          setActiveReflection(essay);
+                        }
+                      }}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setActiveReflection(essay);
+                          if (essay.slug) {
+                            navigateTo(`/ensaios/${essay.slug}`);
+                          } else {
+                            setActiveReflection(essay);
+                          }
                         }
                       }}
                       tabIndex={0}
@@ -195,7 +210,13 @@ export default function Reflections() {
 
                 <div className="pt-6 border-t border-charcoal-900/5 mt-6 flex justify-between items-center">
                   <button
-                    onClick={() => setActiveReflection(essay)}
+                    onClick={() => {
+                      if (essay.slug) {
+                        navigateTo(`/ensaios/${essay.slug}`);
+                      } else {
+                        setActiveReflection(essay);
+                      }
+                    }}
                     className="font-mono text-[10px] tracking-widest text-bronze-500 uppercase hover:text-charcoal-900 transition-colors flex items-center space-x-2 cursor-pointer group"
                   >
                     <BookOpen size={12} className="group-hover:scale-110 transition-transform" />

@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Question from './components/Question';
@@ -12,10 +13,29 @@ import About from './components/About';
 import Reflections from './components/Reflections';
 import Social from './components/Social';
 import Footer from './components/Footer';
+import EssayPage from './components/EssayPage';
+import { getCurrentPath, onLocationChange } from './navigation';
 
 export default function App() {
+  const [currentPath, setCurrentPath] = useState(getCurrentPath());
+
+  useEffect(() => {
+    const cleanup = onLocationChange((path) => {
+      setCurrentPath(path);
+      window.scrollTo(0, 0);
+    });
+    return cleanup;
+  }, []);
+
+  // Route matching: /ensaios/[slug]
+  if (currentPath.startsWith('/ensaios/')) {
+    const slug = currentPath.replace(/^\/ensaios\//, '');
+    return <EssayPage slug={slug} />;
+  }
+
+  // Home Page
   return (
-    <div className="bg-cream-50 font-sans min-h-screen selection:bg-cream-200 selection:text-charcoal-900 overflow-x-hidden antialiased">
+    <div className="bg-[#FAF9F6] font-sans min-h-screen selection:bg-[#E8E6E1] text-[#2C2A29] overflow-x-hidden antialiased">
       {/* Editorial Floating Header */}
       <Header />
 
