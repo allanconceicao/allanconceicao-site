@@ -116,7 +116,7 @@ export default function Reflections() {
   };
 
   return (
-    <section id="ensaios" className="py-24 bg-cream-100/30 border-t border-cream-200/50">
+    <section id="ensaios" className="py-24 bg-cream-100 border-t border-cream-200/50">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         
         {/* Section Header */}

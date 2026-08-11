@@ -35,7 +35,7 @@ export default function App() {
 
   // Home Page
   return (
-    <div className="bg-[#FAF9F6] font-sans min-h-screen selection:bg-[#E8E6E1] text-[#2C2A29] overflow-x-hidden antialiased">
+    <div className="bg-cream-50 font-sans min-h-screen text-charcoal-900 selection:bg-bronze-500/30 selection:text-cream-50 overflow-x-hidden antialiased">
       {/* Editorial Floating Header */}
       <Header />
 

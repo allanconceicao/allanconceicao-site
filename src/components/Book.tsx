@@ -4,7 +4,7 @@ import { BookOpen, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 export default function Book() {
   return (
-    <section id="livro" className="py-24 bg-cream-100/40 border-y border-cream-200/50">
+    <section id="livro" className="py-24 bg-cream-100 border-y border-cream-200/50">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
@@ -15,7 +15,7 @@ export default function Book() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1 }}
-              className="relative w-full max-w-sm sm:max-w-md aspect-[3/4] overflow-hidden shadow-2xl border border-cream-200 bg-white p-2"
+              className="relative w-full max-w-sm sm:max-w-md aspect-[3/4] overflow-hidden shadow-2xl border border-cream-200 bg-cream-50 p-2"
             >
               <img
                 src={BOOK_DATA.coverPath}

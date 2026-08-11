@@ -133,7 +133,7 @@ export default function Social() {
         </div>
 
         {/* REFINEMENT 3: Gerador de Cartões Literários (Quote Card Exporter) */}
-        <div className="mb-24 bg-cream-100/30 border border-charcoal-900/5 rounded-sm p-8 md:p-12">
+        <div className="mb-24 bg-cream-100 border border-charcoal-900/10 rounded-sm p-8 md:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Left Column: Visual Postcard Card Preview */}
