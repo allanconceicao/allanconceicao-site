@@ -54,10 +54,10 @@ export default function Hero() {
             className="flex flex-col sm:flex-row gap-4 pt-4"
           >
             <button
-              onClick={() => scrollToSection('livro')}
+              onClick={() => scrollToSection('livros')}
               className="px-8 py-4 bg-charcoal-900 text-cream-50 font-sans text-xs tracking-widest uppercase hover:bg-bronze-600 transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer text-center"
             >
-              Conheça o Livro
+              Conheça os Livros
             </button>
             <button
               onClick={() => scrollToSection('autor')}

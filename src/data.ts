@@ -77,6 +77,21 @@ export const BOOK_DATA = {
   uiclapUrl: "https://loja.uiclap.com/titulo/ua180053"
 };
 
+export const BOOKS_SECTION_DATA = {
+  title: "Livros",
+  intro: "Algumas ideias encontram nas palavras o caminho para se tornarem livros. Aqui estão as obras que nasceram desse percurso."
+};
+
+export const SECOND_BOOK_DATA = {
+  title: "Depois da Meia-Noite",
+  author: "Allan Conceição",
+  genre: "Romance literário com elementos fantásticos.",
+  description: "Miguel tem 38 anos e acredita ter aprendido a conviver com as escolhas que fez e com aquelas que adiou. Ao longo de sete noites, encontros inesperados o colocam diante de lembranças e questões que talvez tenha passado a vida inteira evitando. Uma história sobre o tempo, a memória e as versões de nós mesmos que deixamos pelo caminho.",
+  coverPath: "/assets/aistudio/Depois_da_Meia_Noite_CAPA_EBOOK_Kindle_29d516fb.jpg",
+  amazonUrl: "https://www.amazon.com.br/dp/B0HTQY6VVT",
+  uiclapUrl: "https://loja.uiclap.com/titulo/ua223814"
+};
+
 export const ABOUT_DATA = {
   heading: "Escrever não é oferecer respostas. É encontrar palavras para perguntas que quase todo mundo já sentiu, mas nem sempre conseguiu explicar.",
   paragraphs: [

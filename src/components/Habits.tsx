@@ -130,7 +130,7 @@ export default function Habits() {
                         <button
                           id={`read-full-essay-${selectedPattern.id}`}
                           onClick={() => navigateTo(`/ensaios/${selectedPattern.essaySlug}`)}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2C2A29] text-[#FAF9F6] hover:bg-[#423E3C] transition-colors text-xs font-medium cursor-pointer"
+                          className="inline-flex items-center gap-2 px-6 py-3 bg-charcoal-900 text-cream-50 hover:bg-bronze-600 transition-all duration-300 shadow-md hover:shadow-lg font-sans text-xs tracking-widest uppercase cursor-pointer"
                         >
                           <BookOpen className="w-3.5 h-3.5" />
                           <span>Ler ensaio completo</span>

@@ -12,7 +12,7 @@ export default function Reflections() {
   // Immersive & Custom Reading Settings
   const [isImmersive, setIsImmersive] = useState(false);
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg' | 'xl'>('base');
-  const [readingTheme, setReadingTheme] = useState<'cream' | 'sepia' | 'dark'>('cream');
+  const [readingTheme, setReadingTheme] = useState<'cream' | 'sepia' | 'dark'>('dark');
   const [readProgress, setReadProgress] = useState(0);
   
   const modalContentRef = useRef<HTMLDivElement>(null);
@@ -110,9 +110,9 @@ export default function Reflections() {
   };
 
   const themeClasses = {
-    cream: 'bg-cream-50 text-charcoal-900 border-bronze-500/20',
+    cream: 'bg-[#FAF7F0] text-[#1A1A1A] border-[#D8D0C0]',
     sepia: 'bg-[#F4ECD8] text-[#43301B] border-[#D4C3A3]',
-    dark: 'bg-[#151412] text-[#EADEC9] border-[#2C2925]'
+    dark: 'bg-[#0F0F0F] text-[#E0D7C6] border-[#26231E]'
   };
 
   return (
@@ -238,10 +238,10 @@ export default function Reflections() {
               {/* Dark backdrop with smooth fade */}
               <motion.div
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.7 }}
+                animate={{ opacity: 0.78 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setActiveReflection(null)}
-                className="fixed inset-0 bg-charcoal-900 backdrop-blur-sm cursor-zoom-out"
+                className="fixed inset-0 bg-[#050505] backdrop-blur-sm cursor-zoom-out"
               />
 
               {/* Reader panel */}
@@ -258,7 +258,7 @@ export default function Reflections() {
                 }`}
               >
                 {/* 1. Scroll Progress Bar at the top of the panel */}
-                <div className="w-full h-[3px] bg-charcoal-900/5 absolute top-0 left-0 z-30">
+                <div className="w-full h-[3px] bg-current/10 absolute top-0 left-0 z-30">
                   <div 
                     className="h-full bg-bronze-500 transition-all duration-75"
                     style={{ width: `${readProgress}%` }}
@@ -266,14 +266,14 @@ export default function Reflections() {
                 </div>
 
                 {/* 2. Custom Settings and Controls Header */}
-                <div className="px-6 sm:px-12 py-4 border-b border-charcoal-900/10 flex items-center justify-between z-20 bg-inherit select-none">
+                <div className="px-6 sm:px-12 py-4 border-b border-current/10 flex items-center justify-between z-20 bg-inherit select-none">
                   {/* Settings section */}
                   <div className="flex items-center space-x-4 sm:space-x-6">
                     {/* Theme switches */}
-                    <div className="flex items-center space-x-2 border-r border-charcoal-900/10 pr-4">
+                    <div className="flex items-center space-x-2 border-r border-current/15 pr-4">
                       <button 
                         onClick={() => setReadingTheme('cream')}
-                        className={`w-5 h-5 rounded-full bg-cream-50 border border-charcoal-900/20 flex items-center justify-center cursor-pointer ${readingTheme === 'cream' ? 'ring-2 ring-bronze-500' : ''}`}
+                        className={`w-5 h-5 rounded-full bg-[#FAF7F0] border border-[#B8B0A0] flex items-center justify-center cursor-pointer ${readingTheme === 'cream' ? 'ring-2 ring-bronze-500' : ''}`}
                         title="Tema Claro"
                         aria-label="Ativar tema claro"
                       />
@@ -285,39 +285,39 @@ export default function Reflections() {
                       />
                       <button 
                         onClick={() => setReadingTheme('dark')}
-                        className={`w-5 h-5 rounded-full bg-[#151412] border border-[#2C2925] flex items-center justify-center cursor-pointer ${readingTheme === 'dark' ? 'ring-2 ring-bronze-500' : ''}`}
+                        className={`w-5 h-5 rounded-full bg-[#0F0F0F] border border-[#3A352D] flex items-center justify-center cursor-pointer ${readingTheme === 'dark' ? 'ring-2 ring-bronze-500' : ''}`}
                         title="Tema Escuro"
                         aria-label="Ativar tema escuro"
                       />
                     </div>
 
                     {/* Font sizes */}
-                    <div className="flex items-center space-x-2 border-r border-charcoal-900/10 pr-4">
+                    <div className="flex items-center space-x-2 border-r border-current/15 pr-4">
                       <Type size={14} className="opacity-50" />
                       <button 
                         onClick={() => setFontSize('sm')}
-                        className={`text-xs font-mono px-2 py-0.5 rounded-xs hover:bg-charcoal-900/5 transition-colors cursor-pointer ${fontSize === 'sm' ? 'text-bronze-500 font-bold' : 'opacity-60'}`}
+                        className={`text-xs font-mono px-2 py-0.5 rounded-xs hover:bg-current/10 transition-colors cursor-pointer ${fontSize === 'sm' ? 'text-bronze-500 font-bold' : 'opacity-60'}`}
                         title="Fonte menor"
                       >
                         A-
                       </button>
                       <button 
                         onClick={() => setFontSize('base')}
-                        className={`text-xs font-mono px-2 py-0.5 rounded-xs hover:bg-charcoal-900/5 transition-colors cursor-pointer ${fontSize === 'base' ? 'text-bronze-500 font-bold' : 'opacity-60'}`}
+                        className={`text-xs font-mono px-2 py-0.5 rounded-xs hover:bg-current/10 transition-colors cursor-pointer ${fontSize === 'base' ? 'text-bronze-500 font-bold' : 'opacity-60'}`}
                         title="Fonte normal"
                       >
                         A
                       </button>
                       <button 
                         onClick={() => setFontSize('lg')}
-                        className={`text-xs font-mono px-2 py-0.5 rounded-xs hover:bg-charcoal-900/5 transition-colors cursor-pointer ${fontSize === 'lg' ? 'text-bronze-500 font-bold' : 'opacity-60'}`}
+                        className={`text-xs font-mono px-2 py-0.5 rounded-xs hover:bg-current/10 transition-colors cursor-pointer ${fontSize === 'lg' ? 'text-bronze-500 font-bold' : 'opacity-60'}`}
                         title="Fonte grande"
                       >
                         A+
                       </button>
                       <button 
                         onClick={() => setFontSize('xl')}
-                        className={`text-xs font-mono px-2 py-0.5 rounded-xs hover:bg-charcoal-900/5 transition-colors cursor-pointer ${fontSize === 'xl' ? 'text-bronze-500 font-bold' : 'opacity-60'}`}
+                        className={`text-xs font-mono px-2 py-0.5 rounded-xs hover:bg-current/10 transition-colors cursor-pointer ${fontSize === 'xl' ? 'text-bronze-500 font-bold' : 'opacity-60'}`}
                         title="Fonte extra grande"
                       >
                         A++
@@ -329,8 +329,8 @@ export default function Reflections() {
                       onClick={() => setIsImmersive(!isImmersive)}
                       className={`hidden sm:flex items-center space-x-1.5 text-[10px] font-mono uppercase px-2 py-1 rounded-sm border cursor-pointer transition-all duration-300 ${
                         isImmersive 
-                          ? 'bg-bronze-500 text-cream-50 border-bronze-500' 
-                          : 'border-charcoal-900/20 hover:border-charcoal-900/40 text-inherit opacity-70'
+                          ? 'bg-bronze-500 text-[#0A0A0A] border-bronze-500' 
+                          : 'border-current/20 hover:border-current/40 text-inherit opacity-70'
                       }`}
                       title="Foco Editorial (Oculta o cabeçalho e rodapé do modal)"
                     >
@@ -355,7 +355,7 @@ export default function Reflections() {
                     </button>
                     <button
                       onClick={() => setActiveReflection(null)}
-                      className="text-inherit opacity-60 hover:opacity-100 p-2 border border-charcoal-900/10 hover:border-charcoal-900/30 transition-all cursor-pointer rounded-xs"
+                      className="text-inherit opacity-60 hover:opacity-100 p-2 border border-current/15 hover:border-current/35 transition-all cursor-pointer rounded-xs"
                       aria-label="Fechar leitor"
                     >
                       <X size={16} />
@@ -396,7 +396,7 @@ export default function Reflections() {
                           <p className="font-serif text-base opacity-70 italic border-l-2 border-bronze-500/50 pl-4 py-1">
                             &ldquo;{activeReflection.excerpt}&rdquo;
                           </p>
-                          <div className="h-[1px] w-full bg-charcoal-900/10 pt-4" />
+                          <div className="h-[1px] w-full bg-current/10 pt-4" />
                         </div>
                       )}
 
@@ -414,7 +414,7 @@ export default function Reflections() {
 
                 {/* 4. Reading Footer controls */}
                 {!isImmersive && (
-                  <div className="px-6 sm:px-12 py-5 border-t border-charcoal-900/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] text-inherit opacity-60 uppercase z-20 bg-inherit select-none">
+                  <div className="px-6 sm:px-12 py-5 border-t border-current/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] text-inherit opacity-60 uppercase z-20 bg-inherit select-none">
                     <span>Allan Conceição — Caderno de Ensaios</span>
                     <button
                       onClick={() => setActiveReflection(null)}

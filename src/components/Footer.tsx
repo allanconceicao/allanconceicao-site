@@ -1,8 +1,15 @@
+import React from 'react';
 import { ArrowUp, Heart } from 'lucide-react';
+import { scrollToSectionById } from '../navigation';
 
 export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    scrollToSectionById(id);
   };
 
   const currentYear = new Date().getFullYear();
@@ -29,16 +36,40 @@ export default function Footer() {
             </span>
             <ul className="space-y-2 font-sans text-xs text-cream-200/60 font-light">
               <li>
-                <a href="#inicio" className="hover:text-cream-50 transition-colors">Abertura do Site</a>
+                <a
+                  href="/#inicio"
+                  onClick={(e) => handleAnchorClick(e, 'inicio')}
+                  className="hover:text-cream-50 transition-colors"
+                >
+                  Abertura do Site
+                </a>
               </li>
               <li>
-                <a href="#reflexao" className="hover:text-cream-50 transition-colors">Uma Pergunta</a>
+                <a
+                  href="/#reflexao"
+                  onClick={(e) => handleAnchorClick(e, 'reflexao')}
+                  className="hover:text-cream-50 transition-colors"
+                >
+                  Uma Pergunta
+                </a>
               </li>
               <li>
-                <a href="#livro" className="hover:text-cream-50 transition-colors">O Livro Impresso</a>
+                <a
+                  href="/#livros"
+                  onClick={(e) => handleAnchorClick(e, 'livros')}
+                  className="hover:text-cream-50 transition-colors"
+                >
+                  Livros
+                </a>
               </li>
               <li>
-                <a href="#ensaios" className="hover:text-cream-50 transition-colors">Caderno de Ensaios</a>
+                <a
+                  href="/#ensaios"
+                  onClick={(e) => handleAnchorClick(e, 'ensaios')}
+                  className="hover:text-cream-50 transition-colors"
+                >
+                  Caderno de Ensaios
+                </a>
               </li>
             </ul>
           </div>

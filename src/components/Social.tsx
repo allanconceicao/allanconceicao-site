@@ -84,10 +84,10 @@ const CARD_THEMES = [
     id: 'white',
     name: 'Branco Minimalista',
     bg: 'bg-white',
-    text: 'text-charcoal-800',
-    border: 'border-charcoal-200 shadow-sm',
+    text: 'text-[#1A1A1A]',
+    border: 'border-[#D4D0C8] shadow-sm',
     indicatorBg: 'bg-white',
-    ornamentColor: 'text-charcoal-900/10'
+    ornamentColor: 'text-[#1A1A1A]/10'
   }
 ];
 
@@ -116,7 +116,7 @@ export default function Social() {
   };
 
   return (
-    <section id="contato" className="py-24 bg-cream-50 overflow-hidden border-t border-cream-200/50">
+    <section id="redes" className="py-24 bg-cream-50 overflow-hidden border-t border-cream-200/50">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         
         {/* Section Title */}
@@ -164,7 +164,7 @@ export default function Social() {
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-charcoal-900/10 flex items-center justify-between mt-4 relative z-10 opacity-80">
+                  <div className="pt-4 border-t border-current/15 flex items-center justify-between mt-4 relative z-10 opacity-85">
                     <div className="flex flex-col">
                       <span className="font-serif text-xs font-bold tracking-wide">Allan Conceição</span>
                       <span className="font-mono text-[9px] uppercase tracking-wider text-bronze-500 mt-0.5">

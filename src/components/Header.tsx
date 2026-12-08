@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Bookmark, Trash2, ArrowRight, BookOpen } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { REFLECTIONS_DATA } from '../data';
-import { navigateTo } from '../navigation';
+import { navigateTo, scrollToSectionById } from '../navigation';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,7 +41,7 @@ export default function Header() {
   const menuItems = [
     { label: 'Começo', id: 'inicio' },
     { label: 'Reflexão', id: 'reflexao' },
-    { label: 'O Livro', id: 'livro' },
+    { label: 'Livros', id: 'livro' },
     { label: 'O Autor', id: 'autor' },
     { label: 'Ensaios', id: 'ensaios' },
     { label: 'Contato', id: 'contato' }
@@ -49,20 +49,7 @@ export default function Header() {
 
   const scrollToSection = (id: string) => {
     setIsMobileMenuOpen(false);
-    if (window.location.pathname !== '/') {
-      navigateTo('/');
-      setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
-    } else {
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+    scrollToSectionById(id);
   };
 
   const handleOpenBookmarkedEssay = (essayId: string) => {
@@ -72,10 +59,9 @@ export default function Header() {
       navigateTo(`/ensaios/${essay.slug}`);
     } else {
       if (window.location.pathname !== '/') {
-        navigateTo('/');
-        setTimeout(() => {
+        scrollToSectionById('ensaios', () => {
           window.dispatchEvent(new CustomEvent('open-essay', { detail: essayId }));
-        }, 100);
+        });
       } else {
         window.dispatchEvent(new CustomEvent('open-essay', { detail: essayId }));
       }
@@ -154,10 +140,10 @@ export default function Header() {
             </button>
 
             <button
-              onClick={() => scrollToSection('livro')}
+              onClick={() => scrollToSection('livros')}
               className="px-5 py-2 border border-charcoal-900/10 hover:border-charcoal-900 focus:outline-none focus:ring-2 focus:ring-bronze-500/50 bg-transparent text-charcoal-900 font-sans text-xs tracking-wider uppercase transition-all duration-300 cursor-pointer hover:bg-charcoal-900 hover:text-cream-50"
             >
-              Adquirir Livro
+              Conheça os Livros
             </button>
           </div>
 
@@ -189,39 +175,39 @@ export default function Header() {
             </button>
           </div>
         </div>
-      </header>
 
-      {/* Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-x-0 top-[72px] bg-cream-50 border-b border-cream-200 z-40 md:hidden shadow-xl"
-          >
-            <div className="px-6 py-8 flex flex-col space-y-6">
-              {menuItems.map((item) => (
+        {/* Mobile Navigation Drawer */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              id="mobile-menu"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3 }}
+              className="absolute inset-x-0 top-full bg-cream-50 border-b border-cream-200 z-40 md:hidden shadow-xl max-h-[calc(100dvh-5rem)] overflow-y-auto"
+            >
+              <div className="px-6 py-8 flex flex-col space-y-6">
+                {menuItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className="text-left font-serif text-lg text-charcoal-900 py-2 border-b border-cream-100 last:border-0 hover:text-bronze-500 transition-colors cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                ))}
                 <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="text-left font-serif text-lg text-charcoal-900 py-2 border-b border-cream-100 last:border-0 hover:text-bronze-500 transition-colors cursor-pointer"
+                  onClick={() => scrollToSection('livros')}
+                  className="w-full py-3 bg-charcoal-900 text-cream-50 font-sans text-xs tracking-widest uppercase text-center hover:bg-bronze-600 transition-colors cursor-pointer"
                 >
-                  {item.label}
+                  Conheça os Livros
                 </button>
-              ))}
-              <button
-                onClick={() => scrollToSection('livro')}
-                className="w-full py-3 bg-charcoal-900 text-cream-50 font-sans text-xs tracking-widest uppercase text-center hover:bg-bronze-600 transition-colors cursor-pointer"
-              >
-                Adquirir Livro
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
 
       {/* Bookmarks Sliding Drawer (Refinement 2) */}
       <AnimatePresence>
