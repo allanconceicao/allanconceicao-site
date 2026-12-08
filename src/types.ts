@@ -15,6 +15,7 @@ export interface Reflection {
   content: string;
   date: string;
   slug?: string;
+  ogImage?: string;
 }
 
 export interface SocialLink {

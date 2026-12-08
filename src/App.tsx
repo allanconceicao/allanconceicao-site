@@ -27,10 +27,16 @@ export default function App() {
     return cleanup;
   }, []);
 
+  const normalizedPath = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : currentPath;
+
   // Route matching: /ensaios/[slug]
-  if (currentPath.startsWith('/ensaios/')) {
-    const slug = currentPath.replace(/^\/ensaios\//, '');
+  if (normalizedPath.startsWith('/ensaios/')) {
+    const slug = normalizedPath.replace(/^\/ensaios\//, '');
     return <EssayPage slug={slug} />;
+  }
+
+  if (normalizedPath === '/ensaios') {
+    return <EssayPage slug="" />;
   }
 
   // Home Page

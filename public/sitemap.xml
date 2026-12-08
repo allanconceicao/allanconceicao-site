@@ -6,4 +6,54 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/o-que-herdamos-sem-perceber</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/a-culpa-do-descanso</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/a-espera-inventada</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/a-pressa-sem-destino</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/a-necessidade-de-concluir</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/o-que-fica-dos-nossos-dias</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/o-habito-de-evitar-o-vazio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/a-insistencia-em-pedir-licenca</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/a-seguranca-dos-imprevistos</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://allanconceicao.com.br/ensaios/o-valor-das-coisas-sem-importancia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

@@ -9,6 +9,7 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
+  const [isConfirmingClear, setIsConfirmingClear] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -76,12 +77,20 @@ export default function Header() {
     window.dispatchEvent(new Event('bookmarks-updated'));
   };
 
+  const closeBookmarksDrawer = () => {
+    setIsConfirmingClear(false);
+    setIsBookmarksOpen(false);
+  };
+
   const handleClearAllBookmarks = () => {
-    if (window.confirm("Deseja mesmo remover todos os ensaios marcados?")) {
-      setBookmarkedIds([]);
-      localStorage.removeItem('allan_bookmarks');
-      window.dispatchEvent(new Event('bookmarks-updated'));
-    }
+    setIsConfirmingClear(true);
+  };
+
+  const confirmClearAllBookmarks = () => {
+    setBookmarkedIds([]);
+    localStorage.removeItem('allan_bookmarks');
+    setIsConfirmingClear(false);
+    window.dispatchEvent(new Event('bookmarks-updated'));
   };
 
   const bookmarkedEssays = REFLECTIONS_DATA.filter(essay => bookmarkedIds.includes(essay.id));
@@ -218,7 +227,7 @@ export default function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.5 }}
               exit={{ opacity: 0 }}
-              onClick={() => setIsBookmarksOpen(false)}
+              onClick={closeBookmarksDrawer}
               className="fixed inset-0 bg-charcoal-900/60 backdrop-blur-xs cursor-pointer z-40"
             />
             
@@ -245,16 +254,19 @@ export default function Header() {
                 <div className="flex items-center space-x-2">
                   {bookmarkedIds.length > 0 && (
                     <button
+                      type="button"
                       onClick={handleClearAllBookmarks}
                       className="p-2 text-charcoal-900/40 hover:text-red-500 transition-colors cursor-pointer"
                       title="Limpar todos os marcadores"
                       aria-label="Limpar marcadores"
+                      aria-expanded={isConfirmingClear}
                     >
                       <Trash2 size={16} />
                     </button>
                   )}
                   <button
-                    onClick={() => setIsBookmarksOpen(false)}
+                    type="button"
+                    onClick={closeBookmarksDrawer}
                     className="p-2 text-charcoal-900/60 hover:text-charcoal-900 border border-charcoal-900/10 hover:border-charcoal-900/30 rounded-xs transition-colors cursor-pointer"
                     aria-label="Fechar marcadores"
                   >
@@ -262,6 +274,34 @@ export default function Header() {
                   </button>
                 </div>
               </div>
+
+              {isConfirmingClear && bookmarkedIds.length > 0 && (
+                <div
+                  role="alertdialog"
+                  aria-label="Confirmar remoção de todos os ensaios marcados"
+                  className="px-6 py-4 bg-cream-100 border-b border-charcoal-900/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                >
+                  <p className="font-sans text-xs text-charcoal-900">
+                    Remover todos os ensaios salvos?
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsConfirmingClear(false)}
+                      className="px-3 py-1.5 border border-charcoal-900/15 text-charcoal-800 hover:text-charcoal-900 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={confirmClearAllBookmarks}
+                      className="px-3 py-1.5 bg-red-500/15 border border-red-500/40 text-red-400 hover:bg-red-500 hover:text-cream-50 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      Confirmar
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* Drawer Content */}
               <div className="flex-1 overflow-y-auto p-6 space-y-4 scrollbar-thin">
